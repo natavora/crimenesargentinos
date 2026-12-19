@@ -8,6 +8,7 @@ import { useAudioStore } from "@/stores/useAudioStore";
 import { BookletCard } from "@/components/rules/RulesBookParts";
 import GameBackdrop, { CautionBar, GAME_BG } from "@/components/galeria/GameBackdrop";
 import HomeNav from "@/components/home/HomeNav";
+import CafecitoButton from "@/components/buttons/CafecitoButton";
 import AboutBooklet from "./AboutBooklet";
 import AboutMemberCard from "./AboutMemberCard";
 import AboutSideDecor from "./AboutSideDecor";
@@ -82,7 +83,7 @@ export default function AboutPage({ returnTo = "/login" }: { returnTo?: string }
   const current = PAGES[page];
 
   return (
-    <div className={`relative ${GAME_BG} min-h-svh overflow-x-hidden px-4 pb-16 text-[#FFF3C7] sm:px-8`}>
+    <div className={`relative ${GAME_BG} min-h-svh overflow-x-hidden px-4 pb-28 text-[#FFF3C7] sm:px-8 sm:pb-16`}>
       {/* La cinta cruza más inclinada: baja hasta la esquina inferior izquierda y pasa por detrás del cuadernillo */}
       <GameBackdrop belowNav topTape="top-[30rem] -rotate-[12deg] sm:top-[34rem] sm:-rotate-[16deg]" />
       <AboutSideDecor portraits={MEMBERS} />
@@ -185,6 +186,10 @@ export default function AboutPage({ returnTo = "/login" }: { returnTo?: string }
             </div>
           )}
         </AboutBooklet>
+
+        <div className="flex justify-center">
+          <CafecitoButton />
+        </div>
       </main>
     </div>
   );
