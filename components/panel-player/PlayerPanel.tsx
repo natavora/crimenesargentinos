@@ -55,7 +55,7 @@ export default function PlayerPanel() {
       {/* ACERCA DE */}
       <div>
         <Link
-          href="/acerda-de?desde=principal"
+          href="/acerca-de?desde=principal"
           onClick={() => playSfx("click")}
           onMouseEnter={() => playSfx("typewriter")}
           className="
