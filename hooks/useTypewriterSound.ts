@@ -1,13 +1,9 @@
-import { useRef } from "react";
+import { useAudioStore } from "@/stores/useAudioStore";
+
 export function useTypewriterSound() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const play = () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio("/sounds/typewriter.wav");
-      audioRef.current.volume = 0.3;
-    }
-    audioRef.current.currentTime = 0;
-    audioRef.current.play();
+  const playSfx = useAudioStore((state) => state.playSfx);
+
+  return () => {
+    playSfx("typewriter");
   };
-  return play;
 }
